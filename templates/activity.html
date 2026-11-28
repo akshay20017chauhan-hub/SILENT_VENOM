@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+{% block title %}Activity - SILENT VENOM{% endblock %}
+
+{% block content %}
+<style>
+  .act-page {
+    max-width: 430px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #06130e;
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-bottom: 84px;
+  }
+  .act-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #071912;
+    border-bottom: 1px solid #133628;
+  }
+  .act-logo-mark {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #f5c542, #c98a18);
+    color: #071912;
+    font-weight: 900;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .act-brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #f7d36b;
+    letter-spacing: 0.4px;
+  }
+
+  /* Bonus Hero Banner */
+  .bonus-hero {
+    margin: 12px;
+    padding: 16px 14px 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #175c3e 0%, #0b2b1d 100%);
+    border: 1px solid #227350;
+    text-align: center;
+  }
+  .bonus-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .bonus-stat-label {
+    font-size: 12px;
+    color: #b7d7c8;
+    margin-bottom: 4px;
+  }
+  .bonus-stat-val {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+  .bonus-detail-btn {
+    display: inline-block;
+    padding: 7px 26px;
+    border-radius: 999px;
+    background: #134730;
+    border: 1px solid #359469;
+    color: #e6f7ef;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  /* Quick Icons Grid */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px 8px;
+    padding: 4px 12px 12px;
+  }
+  .quick-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    color: #d6e6df;
+    font-size: 11px;
+    line-height: 1.25;
+    gap: 6px;
+  }
+  .quick-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+  }
+
+  /* Two Cards Row (Gifts & Attendance bonus) */
+  .two-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 12px 12px;
+  }
+  .promo-card {
+    background: #0c2219;
+    border: 1px solid #193f30;
+    border-radius: 12px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .promo-art {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+  }
+  .art-gifts { background: linear-gradient(135deg, #7f1d1d, #dc2626); }
+  .art-attendance { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  .promo-body {
+    padding: 9px 10px 11px;
+  }
+  .promo-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: #ffffff;
+  }
+  .promo-sub {
+    font-size: 10px;
+    color: #9ab8aa;
+    line-height: 1.3;
+  }
+
+  /* Stacked Banners */
+  .banner-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 12px;
+  }
+  .wide-banner {
+    border-radius: 12px;
+    padding: 14px;
+    border: 1px solid #235c43;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+  }
+  .banner-referral {
+    background: linear-gradient(90deg, #0b3624 0%, #145c3d 100%);
+  }
+  .banner-app {
+    background: linear-gradient(90deg, #09261b 0%, #114730 100%);
+  }
+  .banner-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    color: #f7d36b;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .banner-heading {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+  .banner-desc {
+    font-size: 11px;
+    color: #cde3d9;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: #071912;
+    border-top: 1px solid #153d2d;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: center;
+    padding: 6px 4px 8px;
+    z-index: 50;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #88a698;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .nav-item.active {
+    color: #f5c542;
+    font-weight: 700;
+  }
+  .nav-center-pill {
+    width: 44px;
+    height: 44px;
+    margin: -18px auto 2px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fde047, #eab308);
+    color: #071912;
+    font-weight: 900;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(234, 179, 8, 0.45);
+    border: 3px solid #071912;
+  }
+</style>
+
+<div class="act-page">
+  <!-- Top Header -->
+  <div class="act-topbar">
+    <span class="act-logo-mark">SV</span>
+    <span class="act-brand-name">SILENT VENOM</span>
+  </div>
+
+  <!-- Bonus Summary Banner -->
+  <div class="bonus-hero">
+    <div class="bonus-stats">
+      <div>
+        <div class="bonus-stat-label">Today's bonus</div>
+        <div class="bonus-stat-val">₹0.00</div>
+      </div>
+      <div>
+        <div class="bonus-stat-label">Total bonus</div>
+        <div class="bonus-stat-val">₹0.00</div>
+      </div>
+    </div>
+    <a href="#" class="bonus-detail-btn" onclick="alert('Bonus details jaldi update honge.'); return false;">Bonus details</a>
+  </div>
+
+  <!-- Quick Action Icons -->
+  <div class="quick-grid">
+    <a href="#" class="quick-item" onclick="return false;">
+      <div class="quick-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">🏆</div>
+      <span>Activity Award</span>
+    </a>
+    <a href="#" class="quick-item" onclick="return false;">
+      <div class="quick-icon" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">🎁</div>
+      <span>Invitation bonus</span>
+    </a>
+    <a href="#" class="quick-item" onclick="return false;">
+      <div class="quick-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">💸</div>
+      <span>Betting rebate</span>
+    </a>
+    <a href="#" class="quick-item" onclick="return false;">
+      <div class="quick-icon" style="background: linear-gradient(135deg, #10b981, #059669);">👑</div>
+      <span>Super Jackpot</span>
+    </a>
+    <a href="#" class="quick-item" onclick="return false;">
+      <div class="quick-icon" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">🎀</div>
+      <span>First gift</span>
+    </a>
+    <a href="#" class="quick-item" onclick="return false;">
+      <div class="quick-icon" style="background: linear-gradient(135deg, #ec4899, #be185d);">🎡</div>
+      <span>Invite Wheel</span>
+    </a>
+  </div>
+
+  <!-- Gifts & Attendance Cards -->
+  <div class="two-cards">
+    <a href="#" class="promo-card" onclick="return false;">
+      <div class="promo-art art-gifts">🧧</div>
+      <div class="promo-body">
+        <div class="promo-title">Gifts</div>
+        <div class="promo-sub">Enter the redemption code to receive gift rewards</div>
+      </div>
+    </a>
+    <a href="#" class="promo-card" onclick="return false;">
+      <div class="promo-art art-attendance">📋</div>
+      <div class="promo-body">
+        <div class="promo-title">Attendance bonus</div>
+        <div class="promo-sub">The more consecutive days you sign in, the higher the reward</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Referral & App Banners -->
+  <div class="banner-stack">
+    <a href="#" class="wide-banner banner-referral" onclick="return false;">
+      <div>
+        <span class="banner-tag">Agent Referral Bonus</span>
+        <div class="banner-heading">FOR NEW PLAYERS</div>
+        <div class="banner-desc">Invite &amp; Earn Automatically</div>
+      </div>
+      <div style="font-size: 32px;">🤝</div>
+    </a>
+
+    <a href="#" class="wide-banner banner-app" onclick="return false;">
+      <div>
+        <span class="banner-tag">SILENT VENOM</span>
+        <div class="banner-heading">Download SILENT VENOM</div>
+        <div class="banner-desc">Fast mobile access anytime</div>
+      </div>
+      <div style="font-size: 32px;">📲</div>
+    </a>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="{{ url_for('dashboard') }}" class="nav-item">
+      <span>🏠</span>
+      <span>Home</span>
+    </a>
+    <a href="{{ url_for('activity') }}" class="nav-item active">
+      <span>🎁</span>
+      <span>Activity</span>
+    </a>
+    <a href="#" class="nav-item" onclick="return false;">
+      <span class="nav-center-pill">₹500</span>
+      <span>Get ₹500</span>
+    </a>
+    <a href="#" class="nav-item" onclick="return false;">
+      <span>💎</span>
+      <span>Promotion</span>
+    </a>
+    <a href="#" class="nav-item" onclick="return false;">
+      <span>👤</span>
+      <span>Account</span>
+    </a>
+  </nav>
+</div>
+{% endblock %}

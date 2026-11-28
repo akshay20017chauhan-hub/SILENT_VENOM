@@ -190,6 +190,10 @@ def logout():
 @login_required
 def deposit():
     return render_template('deposit.html')
+    app.route('/activity')
+@login_required
+def activity():
+    return render_template('activity.html')
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
